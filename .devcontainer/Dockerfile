@@ -44,7 +44,7 @@ EXPOSE 631/tcp
 
 # install golang
 WORKDIR /
-RUN GO_VERSION=1.25.5 \
+RUN GO_VERSION=1.27.4 \
     && wget https://go.dev/dl/go$GO_VERSION.linux-amd64.tar.gz \
     && tar -xzf go$GO_VERSION.linux-amd64.tar.gz \
     && rm go$GO_VERSION.linux-amd64.tar.gz

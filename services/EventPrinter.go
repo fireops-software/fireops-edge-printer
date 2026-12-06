@@ -20,12 +20,11 @@ import (
 //--------------------------------------------------------------------------------------------
 
 type EventPrinter struct {
-	ctx           context.Context
-	logger        log.ILogger
-	rabbitMq      messaging.IMessenger[messaging.RabbitMqExchange, amqp091.Delivery]
-	exchange      messaging.RabbitMqExchange
-	printer       api.IPrinterApi
-	mapSrcAddress string
+	ctx      context.Context
+	logger   log.ILogger
+	rabbitMq messaging.IMessenger[messaging.RabbitMqExchange, amqp091.Delivery]
+	exchange messaging.RabbitMqExchange
+	printer  api.IPrinterApi
 
 	copies        int
 	printTimeOut  time.Duration
@@ -61,7 +60,7 @@ func (e *EventPrinter) run() error {
 			// Create context for time
 			pCtx, cancel := context.WithTimeout(e.ctx, e.printTimeOut)
 			// Print PDF
-			if err := e.printer.PrintEvents(pCtx, e.mapSrcAddress, events, e.copies); err != nil {
+			if err := e.printer.PrintEvents(pCtx, events, e.copies); err != nil {
 				cancel()
 				return err
 			}
@@ -87,14 +86,13 @@ func WithEventPrinterTimeout(timeout time.Duration) func(*EventPrinter) {
 // Constructor
 //--------------------------------------------------------------------------------------------
 
-func NewEventPrinter(ctx context.Context, logger log.ILogger, rabbitMq messaging.IMessenger[messaging.RabbitMqExchange, amqp091.Delivery], exchange messaging.RabbitMqExchange, printer api.IPrinterApi, mapSrcAddr string, opts ...func(*EventPrinter)) *EventPrinter {
+func NewEventPrinter(ctx context.Context, logger log.ILogger, rabbitMq messaging.IMessenger[messaging.RabbitMqExchange, amqp091.Delivery], exchange messaging.RabbitMqExchange, printer api.IPrinterApi, opts ...func(*EventPrinter)) *EventPrinter {
 	e := &EventPrinter{
-		ctx:           ctx,
-		logger:        logger,
-		rabbitMq:      rabbitMq,
-		exchange:      exchange,
-		printer:       printer,
-		mapSrcAddress: mapSrcAddr,
+		ctx:      ctx,
+		logger:   logger,
+		rabbitMq: rabbitMq,
+		exchange: exchange,
+		printer:  printer,
 
 		retryInterval: 10 * time.Second,
 		copies:        1,

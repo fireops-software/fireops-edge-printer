@@ -33,8 +33,6 @@
 | **Alarmtext:** | {{.EventAlarmtext}} |
 | **Feuerwehren:** | {{range .Destinations }}{{.Name}}, {{end}} |
 
-![](data:image/png;base64,{{.MapImgBase64}})
-
 *Powered by FireOPS*
 
 <div style="page-break-after: always;"></div>
